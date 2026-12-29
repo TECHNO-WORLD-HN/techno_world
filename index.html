@@ -58,6 +58,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
 
+    <!-- System Theme Sync (Prevents Flash of Wrong Theme) -->
+    <script>
+        (function() {
+            const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.classList.toggle("dark", prefersDark);
+        })();
+    </script>
+
     <!-- Structured Data (JSON-LD) for Google Rich Results & Local SEO -->
     <script type="application/ld+json">
     {
@@ -158,6 +166,62 @@
           "description": "Todo un Mundo en Tecnología — Catacamas, Olancho, Honduras",
           "inLanguage": "es-HN",
           "publisher": { "@id": "https://technoworldhn.com/#business" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://terranova.technoworldhn.com/#app",
+          "name": "TERRANOVA",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "url": "https://terranova.technoworldhn.com/login",
+          "description": "Software de Gestión y Control de Lotificaciones desarrollado por TECHNO WORLD para empresas inmobiliarias y proyectos residenciales.",
+          "creator": { "@id": "https://technoworldhn.com/#business" }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://technoworldhn.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Cómo funciona el diagnóstico y la cotización de reparación?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Evaluamos tu equipo (laptop, PC o servidor) con pruebas técnicas detalladas y te entregamos una cotización clara y transparente antes de realizar cualquier reparación o reemplazo de piezas."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Las reparaciones y desarrollos cuentan con garantía?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí. Todos nuestros trabajos de hardware, mantenimiento preventivo, redes y sistemas de software a medida incluyen garantía técnica y acompañamiento post-entrega."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Atienden empresas y clientes fuera de Catacamas?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Atendemos presencialmente en Catacamas y todo Olancho, y brindamos soporte técnico remoto y desarrollo de software a empresas en cualquier parte de Honduras."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué tipo de sistemas a medida desarrollan?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Desarrollamos sistemas de facturación, punto de venta (POS), control de inventarios, ERP empresarial, aplicaciones web modernas e integraciones con bases de datos en la nube y APIs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cuánto tiempo tarda una reparación o mantenimiento?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Los mantenimientos preventivos, optimizaciones y fallas comunes suelen entregarse el mismo día o en 24 a 48 horas. Para reparaciones electrónicas avanzadas te confirmamos el plazo exacto tras el diagnóstico."
+              }
+            }
+          ]
         }
       ]
     }
@@ -223,6 +287,7 @@
             <ul class="hidden lg:flex items-center gap-7 text-sm">
                 <li><a href="#inicio" data-section="inicio" class="nav-link active">Inicio</a></li>
                 <li><a href="#servicios" data-section="servicios" class="nav-link">Servicios</a></li>
+                <li><a href="#proyectos" data-section="proyectos" class="nav-link">Proyectos</a></li>
                 <li><a href="#clientes" data-section="clientes" class="nav-link">Clientes</a></li>
                 <li><a href="#testimonios" data-section="testimonios" class="nav-link">Testimonios</a></li>
                 <li><a href="#empresa" data-section="empresa" class="nav-link">Empresa</a></li>
@@ -261,6 +326,10 @@
             </a>
             <a href="#servicios" class="mobile-link flex items-center justify-between p-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] font-medium text-base text-[var(--text-heading)] hover:border-azul-500">
                 <span class="flex items-center gap-3"><ion-icon name="hardware-chip-outline" class="text-azul-500 dark:text-cyan-400 text-xl"></ion-icon>Servicios</span>
+                <ion-icon name="chevron-forward-outline" class="text-sm text-[var(--text-dim)]"></ion-icon>
+            </a>
+            <a href="#proyectos" class="mobile-link flex items-center justify-between p-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] font-medium text-base text-[var(--text-heading)] hover:border-azul-500">
+                <span class="flex items-center gap-3"><ion-icon name="briefcase-outline" class="text-azul-500 dark:text-cyan-400 text-xl"></ion-icon>Proyectos</span>
                 <ion-icon name="chevron-forward-outline" class="text-sm text-[var(--text-dim)]"></ion-icon>
             </a>
             <a href="#clientes" class="mobile-link flex items-center justify-between p-3.5 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] font-medium text-base text-[var(--text-heading)] hover:border-azul-500">
@@ -390,286 +459,340 @@
             </div>
         </section>
 
-        <!-- Services Section (With In-Place Vertical Scroll Stream & Dynamic Immersive Canvas) -->
-        <section id="servicios" class="py-24 sm:py-32 bg-[var(--bg-body)] relative overflow-hidden">
-            
-            <!-- Dynamic Immersive Canvas & Ambient Glow Behind Services -->
-            <canvas id="servicesCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
-            <div id="servicesAmbientGlow" class="services-ambient-glow"></div>
+        <!-- Services Section (Clean Corporate Grid) -->
+        <section id="servicios" class="py-20 sm:py-28 bg-[var(--bg-body)]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                
                 <!-- Section Header -->
-                <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12 reveal">
+                <div class="max-w-2xl mx-auto text-center mb-14 reveal">
                     <span class="text-azul-500 dark:text-cyan-400 font-semibold uppercase tracking-widest text-xs sm:text-sm">Nuestra Oferta</span>
                     <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold mt-2 mb-3 text-[var(--text-heading)]">Servicios Profesionales</h2>
+                    <div class="flex justify-center mb-4">
+                        <div class="section-divider"></div>
+                    </div>
+                    <p class="text-[var(--text-muted)] text-sm sm:text-base leading-relaxed">
+                        Atención directa, diagnóstico honesto y soluciones técnicas pensadas para hogares, profesionales y empresas.
+                    </p>
+                </div>
+
+                <!-- 3-Column Executive Services Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
+
+                    <!-- Service 1: Reparación y Mantenimiento -->
+                    <article id="servicio-reparacion" class="service-card reveal">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="service-card-icon">
+                                    <ion-icon name="construct-outline" class="text-2xl"></ion-icon>
+                                </div>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-dim)]">Hardware</span>
+                            </div>
+
+                            <h3 class="text-xl font-display font-bold text-[var(--text-heading)] mb-2.5">
+                                Reparación y Mantenimiento
+                            </h3>
+                            <p class="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
+                                Recuperamos y optimizamos laptops, computadoras de escritorio y servidores con diagnóstico preciso y repuestos confiables.
+                            </p>
+
+                            <ul class="space-y-3 text-sm text-[var(--text-body)] mb-7">
+                                <li class="flex items-start gap-2.5">
+                                    <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0 mt-0.5"></ion-icon>
+                                    <span>Mantenimiento preventivo, limpieza interna y cambio de pasta térmica</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0 mt-0.5"></ion-icon>
+                                    <span>Reparación de placas base, fuentes de poder, pantallas y teclados</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0 mt-0.5"></ion-icon>
+                                    <span>Actualización a discos SSD, ampliación de RAM y reinstalación limpia</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0 mt-0.5"></ion-icon>
+                                    <span>Respaldo y recuperación de información importante</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-5 border-t border-[var(--border-subtle)] space-y-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="service-tag">Diagnóstico previo</span>
+                                <span class="service-tag">Entrega rápida</span>
+                            </div>
+                            <a href="#contacto" data-service="reparacion" class="service-cta-link service-cta-btn">
+                                <span>Solicitar reparación</span>
+                                <ion-icon name="arrow-forward-outline" class="text-base"></ion-icon>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Service 2: Desarrollo de Sistemas -->
+                    <article id="servicio-desarrollo" class="service-card reveal delay-100">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="service-card-icon">
+                                    <ion-icon name="code-slash-outline" class="text-2xl"></ion-icon>
+                                </div>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-dim)]">Software</span>
+                            </div>
+
+                            <h3 class="text-xl font-display font-bold text-[var(--text-heading)] mb-2.5">
+                                Desarrollo de Sistemas
+                            </h3>
+                            <p class="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
+                                Creamos software y páginas web a la medida de tu negocio para ordenar inventarios, agilizar ventas y digitalizar procesos.
+                            </p>
+
+                            <ul class="space-y-3 text-sm text-[var(--text-body)] mb-7">
+                                <li class="flex items-start gap-2.5">
+                                    <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0 mt-0.5"></ion-icon>
+                                    <span>Sistemas de facturación, punto de venta (POS) e inventario</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0 mt-0.5"></ion-icon>
+                                    <span>Plataformas administrativas, control de clientes y reportes</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0 mt-0.5"></ion-icon>
+                                    <span>Sitios web corporativos rápidos y adaptados a teléfonos</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0 mt-0.5"></ion-icon>
+                                    <span>Bases de datos seguras, respaldos en la nube e integraciones</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-5 border-t border-[var(--border-subtle)] space-y-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="service-tag">100% a medida</span>
+                                <span class="service-tag">Web &amp; Móvil</span>
+                            </div>
+                            <a href="#contacto" data-service="desarrollo" class="service-cta-link service-cta-btn">
+                                <span>Cotizar proyecto</span>
+                                <ion-icon name="arrow-forward-outline" class="text-base"></ion-icon>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Service 3: Soporte Técnico y Redes -->
+                    <article id="servicio-soporte" class="service-card reveal delay-200">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="service-card-icon">
+                                    <ion-icon name="wifi-outline" class="text-2xl"></ion-icon>
+                                </div>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-dim)]">Redes &amp; TI</span>
+                            </div>
+
+                            <h3 class="text-xl font-display font-bold text-[var(--text-heading)] mb-2.5">
+                                Soporte Técnico y Redes
+                            </h3>
+                            <p class="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
+                                Mantenemos la operación de tu oficina o negocio sin interrupciones con soporte ágil, redes estables y protección de datos.
+                            </p>
+
+                            <ul class="space-y-3 text-sm text-[var(--text-body)] mb-7">
+                                <li class="flex items-start gap-2.5">
+                                    <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0 mt-0.5"></ion-icon>
+                                    <span>Asistencia presencial en Catacamas y soporte técnico remoto</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0 mt-0.5"></ion-icon>
+                                    <span>Cableado estructurado, configuración de routers y Wi-Fi empresarial</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0 mt-0.5"></ion-icon>
+                                    <span>Copias de seguridad automatizadas y protección contra malware</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0 mt-0.5"></ion-icon>
+                                    <span>Planes de mantenimiento preventivo y soporte mensual para empresas</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-5 border-t border-[var(--border-subtle)] space-y-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="service-tag">Presencial &amp; Remoto</span>
+                                <span class="service-tag">Empresas</span>
+                            </div>
+                            <a href="#contacto" data-service="soporte" class="service-cta-link service-cta-btn">
+                                <span>Solicitar asistencia</span>
+                                <ion-icon name="arrow-forward-outline" class="text-base"></ion-icon>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Subtle Consultation Strip -->
+                <div class="max-w-6xl mx-auto mt-10 p-6 sm:p-7 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 reveal">
+                    <div>
+                        <h3 class="font-display font-bold text-base text-[var(--text-heading)]">¿No estás seguro de qué servicio necesita tu equipo o empresa?</h3>
+                        <p class="text-sm text-[var(--text-muted)] mt-0.5">Cuéntanos el problema por WhatsApp o formulario y te orientamos sin compromiso.</p>
+                    </div>
+                    <a href="#contacto" data-service="cotizacion" class="btn-outline-tech text-sm shrink-0 service-cta-btn">
+                        <span>Consultar con un técnico</span>
+                        <ion-icon name="chatbubble-ellipses-outline" class="text-base"></ion-icon>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="proyectos" class="py-20 sm:py-28 bg-[var(--bg-card)] border-t border-[var(--border-subtle)]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="max-w-2xl mx-auto text-center mb-14 reveal">
+                    <span class="text-azul-500 dark:text-cyan-400 font-semibold uppercase tracking-widest text-xs sm:text-sm">Portafolio &amp; Producto Propio</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold mt-2 mb-3 text-[var(--text-heading)]">Proyectos Destacados</h2>
+                    <div class="flex justify-center mb-4">
+                        <div class="section-divider"></div>
+                    </div>
+                    <p class="text-[var(--text-muted)] text-sm sm:text-base leading-relaxed">
+                        Soluciones reales en producción diseñadas y desarrolladas por nuestro equipo.
+                    </p>
+                </div>
+
+                <!-- Featured Case Study: TERRANOVA -->
+                <article class="project-featured-card max-w-6xl mx-auto grid lg:grid-cols-12 items-center reveal">
+
+                    <!-- Left: Project Details -->
+                    <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 space-y-6">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                En producción
+                            </span>
+                            <span class="service-tag">Plataforma Web SaaS</span>
+                            <span class="service-tag">Sector Inmobiliario</span>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl font-display font-extrabold text-[var(--text-heading)] tracking-tight">
+                                TERRANOVA
+                            </h3>
+                            <p class="text-sm sm:text-base font-medium text-azul-500 dark:text-cyan-400 mt-1">
+                                Software de Gestión y Control de Lotificaciones
+                            </p>
+                        </div>
+
+                        <p class="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+                            Plataforma web desarrollada por TECHNO WORLD para administrar proyectos residenciales y lotificaciones de forma centralizada: control de lotes, clientes, cuentas, planes y acceso seguro desde cualquier dispositivo.
+                        </p>
+
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[var(--text-body)]">
+                            <li class="flex items-center gap-2.5">
+                                <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0"></ion-icon>
+                                <span>Gestión integral de lotificaciones</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0"></ion-icon>
+                                <span>Entorno demo interactivo en vivo</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0"></ion-icon>
+                                <span>Inicio de sesión seguro y Google</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <ion-icon name="checkmark-outline" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0"></ion-icon>
+                                <span>Diseño responsivo claro y oscuro</span>
+                            </li>
+                        </ul>
+
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <a href="https://terranova.technoworldhn.com/login" target="_blank" rel="noopener noreferrer" class="btn-primary text-sm sm:text-base">
+                                <span>Visitar TERRANOVA</span>
+                                <ion-icon name="open-outline" class="text-lg"></ion-icon>
+                            </a>
+                            <a href="#contacto" data-service="desarrollo" class="btn-outline-tech text-sm sm:text-base service-cta-btn">
+                                <span>Quiero un sistema similar</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Clean Product Preview Frame -->
+                    <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 bg-[var(--bg-card-alt)] border-t lg:border-t-0 lg:border-l border-[var(--border-subtle)] h-full flex items-center">
+                        <a href="https://terranova.technoworldhn.com/login" target="_blank" rel="noopener noreferrer" class="project-browser-preview block w-full group focus:outline-none" aria-label="Abrir plataforma TERRANOVA">
+                            <div class="project-browser-bar">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                                </div>
+                                <span class="text-[11px] text-slate-400 font-medium truncate px-2">terranova.technoworldhn.com</span>
+                                <ion-icon name="lock-closed-outline" class="text-xs text-emerald-400 shrink-0"></ion-icon>
+                            </div>
+
+                            <div class="overflow-hidden bg-[#0b1018]">
+                                <img src="assets/img/proyectos/og-terranova.png" alt="Terranova - Tecnología que Desarrolla tu Tierra" loading="lazy" class="w-full h-auto block object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                            </div>
+
+                            <div class="px-4 py-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                                <span>Prueba gratis 7 días · Demo en vivo</span>
+                                <span class="text-sky-400 font-semibold inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                                    <span>Abrir</span>
+                                    <ion-icon name="arrow-forward-outline"></ion-icon>
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+
+                </article>
+            </div>
+        </section>
+
+        <!-- How We Work (4-Step Process Section) -->
+        <section id="proceso" class="py-20 sm:py-24 bg-[var(--bg-body)] border-t border-[var(--border-subtle)]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                    <span class="text-azul-500 dark:text-cyan-400 font-semibold uppercase tracking-widest text-xs sm:text-sm">Metodología Clara</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold mt-2 mb-3 text-[var(--text-heading)]">¿Cómo trabajamos?</h2>
                     <div class="flex justify-center mb-3">
                         <div class="section-divider"></div>
                     </div>
-                    <p class="text-[var(--text-muted)] text-sm sm:text-base leading-relaxed">Soluciones integrales de hardware y software respaldadas por diagnóstico preciso y soporte ágil.</p>
+                    <p class="text-[var(--text-muted)] text-sm sm:text-base">Un proceso ágil y transparente desde el primer contacto hasta la entrega con garantía.</p>
                 </div>
 
-                <!-- Interactive Step Quick Jump -->
-                <div class="services-step-tracker reveal" id="serviceStepTracker">
-                    <a href="#servicio-reparacion" data-step="0" class="step-indicator active">
-                        <span class="w-5 h-5 rounded-full bg-azul-500/20 dark:bg-sky-400/20 text-xs flex items-center justify-center font-bold">1</span>
-                        <span>Hardware & Reparación</span>
-                    </a>
-                    <a href="#servicio-desarrollo" data-step="1" class="step-indicator">
-                        <span class="w-5 h-5 rounded-full bg-azul-500/20 dark:bg-sky-400/20 text-xs flex items-center justify-center font-bold">2</span>
-                        <span>Desarrollo de Software</span>
-                    </a>
-                    <a href="#servicio-soporte" data-step="2" class="step-indicator">
-                        <span class="w-5 h-5 rounded-full bg-azul-500/20 dark:bg-sky-400/20 text-xs flex items-center justify-center font-bold">3</span>
-                        <span>Redes & Soporte TI</span>
-                    </a>
-                </div>
-
-                <!-- Vertical Scroll Stream (Services appear sequentially along the vertical scroll journey) -->
-                <div class="services-vertical-stream" id="servicesVerticalStream">
-                    
-                    <!-- Row 1: Reparación y Mantenimiento -->
-                    <div id="servicio-reparacion" data-service-idx="0" class="service-showcase-row showcase-in-view grid lg:grid-cols-12 gap-8 items-center">
-                        <div class="lg:col-span-7">
-                            <div class="card-service-hero">
-                                <div>
-                                    <div class="service-badge-pill">
-                                        <ion-icon name="flash-outline"></ion-icon>
-                                        <span>Diagnóstico & Hardware Especializado</span>
-                                    </div>
-                                    <div class="service-icon-box mb-5 text-azul-500 dark:text-cyan-400">
-                                        <ion-icon name="construct-outline" class="text-3xl"></ion-icon>
-                                    </div>
-                                    <h3 class="text-2xl sm:text-3xl font-display font-bold mb-3 text-[var(--text-heading)]">Reparación y Mantenimiento de Hardware</h3>
-                                    <p class="text-[var(--text-muted)] text-sm sm:text-base leading-relaxed mb-6">
-                                        Diagnóstico exhaustivo a nivel de componentes electrónicos, mantenimiento preventivo y reparación avanzada para computadoras de escritorio, laptops de alto rendimiento y servidores empresariales.
-                                    </p>
-                                    <ul class="space-y-2.5 text-sm text-[var(--text-muted)] mb-6">
-                                        <li class="flex items-center gap-3">
-                                            <ion-icon name="checkmark-circle" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0"></ion-icon>
-                                            <span>Mantenimiento preventivo & cambio de pasta térmica de alto rendimiento</span>
-                                        </li>
-                                        <li class="flex items-center gap-3">
-                                            <ion-icon name="checkmark-circle" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0"></ion-icon>
-                                            <span>Reparación de circuitos, motherboard, fuentes de poder y pantallas</span>
-                                        </li>
-                                        <li class="flex items-center gap-3">
-                                            <ion-icon name="checkmark-circle" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0"></ion-icon>
-                                            <span>Recuperación de datos críticos y optimización de velocidad</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <a href="#contacto" data-service="reparacion" class="btn-primary inline-flex justify-center items-center gap-2 w-full sm:w-auto px-8 py-3.5 service-cta-btn">
-                                        <span>Solicitar Reparación</span>
-                                        <ion-icon name="chevron-forward-outline"></ion-icon>
-                                    </a>
-                                </div>
-                            </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                    <div class="process-step-card reveal">
+                        <span class="process-step-num" aria-hidden="true">01</span>
+                        <div class="w-12 h-12 rounded-xl bg-azul-500/10 text-azul-500 dark:text-cyan-400 flex items-center justify-center mb-4">
+                            <ion-icon name="search-outline" class="text-2xl"></ion-icon>
                         </div>
-
-                        <!-- Telemetry Showcase 1: Hardware Diagnostics -->
-                        <div class="lg:col-span-5">
-                            <div class="showcase-telemetry-box font-mono">
-                                <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 mb-4">
-                                    <div class="flex items-center gap-2">
-                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                        <span class="text-xs font-bold tracking-wider uppercase text-[var(--text-heading)]">Módulo de Telemetría Hardware</span>
-                                    </div>
-                                    <span class="text-xs text-[var(--text-dim)]">HW-SCAN-OK</span>
-                                </div>
-                                
-                                <div class="grid grid-cols-2 gap-3 mb-4 text-xs">
-                                    <div class="telemetry-tile">
-                                        <div class="text-[var(--text-dim)] mb-1">Temperatura CPU</div>
-                                        <div class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400">38°C (Óptima)</div>
-                                    </div>
-                                    <div class="telemetry-tile">
-                                        <div class="text-[var(--text-dim)] mb-1">Salud SSD NVMe</div>
-                                        <div class="text-sm sm:text-base font-bold text-azul-500 dark:text-sky-400">100% Excelente</div>
-                                    </div>
-                                    <div class="telemetry-tile">
-                                        <div class="text-[var(--text-dim)] mb-1">Voltajes +12V / +5V</div>
-                                        <div class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400">Estables (±0.2%)</div>
-                                    </div>
-                                    <div class="telemetry-tile">
-                                        <div class="text-[var(--text-dim)] mb-1">Prueba de Estrés</div>
-                                        <div class="text-sm sm:text-base font-bold text-azul-500 dark:text-sky-400">0 Errores</div>
-                                    </div>
-                                </div>
-
-                                <div class="p-3.5 rounded-xl bg-[var(--bg-input)] border border-[var(--border-subtle)]">
-                                    <div class="flex justify-between text-xs mb-2">
-                                        <span class="text-[var(--text-muted)]">Diagnóstico Electrónico de Buses</span>
-                                        <span class="text-sky-400 font-bold">100% Completado</span>
-                                    </div>
-                                    <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                                        <div class="h-full bg-gradient-to-r from-azul-500 to-sky-400 rounded-full w-full"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <h3 class="font-display font-bold text-lg text-[var(--text-heading)] mb-2">Diagnóstico Preciso</h3>
+                        <p class="text-sm text-[var(--text-muted)] leading-relaxed">Analizamos la falla de tu equipo o los objetivos de tu proyecto para identificar la causa raíz exacta.</p>
                     </div>
 
-                    <!-- Row 2: Desarrollo de Sistemas (Alternating Layout) -->
-                    <div id="servicio-desarrollo" data-service-idx="1" class="service-showcase-row grid lg:grid-cols-12 gap-8 items-center">
-                        
-                        <!-- Telemetry Showcase 2: Code Editor & Build Simulator (Left Column on Desktop) -->
-                        <div class="lg:col-span-5 order-2 lg:order-1">
-                            <div class="showcase-telemetry-box font-mono">
-                                <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 mb-3">
-                                    <div class="flex items-center gap-2">
-                                        <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
-                                        <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
-                                        <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
-                                        <span class="text-xs text-[var(--text-dim)] ml-2">AppEngine.ts</span>
-                                    </div>
-                                    <span class="text-xs text-sky-400">TypeScript 5.0</span>
-                                </div>
-
-                                <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 text-xs space-y-1.5 leading-relaxed overflow-hidden">
-                                    <div><span class="text-purple-400">import</span> { <span class="text-sky-300">TechnoCore</span> } <span class="text-purple-400">from</span> <span class="text-emerald-300">'@techno-world/cloud'</span>;</div>
-                                    <div class="text-slate-500">// Automatización de Procesos Empresariales</div>
-                                    <div><span class="text-purple-400">export const</span> <span class="text-yellow-300">system</span> = <span class="text-purple-400">new</span> <span class="text-sky-300">TechnoCore</span>({</div>
-                                    <div class="pl-4"><span class="text-sky-300">database</span>: <span class="text-emerald-300">'PostgreSQL Enterprise'</span>,</div>
-                                    <div class="pl-4"><span class="text-sky-300">latency</span>: <span class="text-amber-300">'sub-15ms'</span>,</div>
-                                    <div class="pl-4"><span class="text-sky-300">security</span>: <span class="text-emerald-300">'AES-256-GCM'</span></div>
-                                    <div>});</div>
-                                </div>
-
-                                <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs mt-3">
-                                    <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold">
-                                        <ion-icon name="checkmark-circle-outline" class="text-base"></ion-icon>
-                                        <span>Build: Passed (0 errors)</span>
-                                    </div>
-                                    <span class="text-[var(--text-dim)]">Latency: 12ms</span>
-                                </div>
-                            </div>
+                    <div class="process-step-card reveal delay-100">
+                        <span class="process-step-num" aria-hidden="true">02</span>
+                        <div class="w-12 h-12 rounded-xl bg-azul-500/10 text-azul-500 dark:text-cyan-400 flex items-center justify-center mb-4">
+                            <ion-icon name="document-text-outline" class="text-2xl"></ion-icon>
                         </div>
-
-                        <!-- Content 2 (Right Column on Desktop) -->
-                        <div class="lg:col-span-7 order-1 lg:order-2">
-                            <div class="card-service-hero">
-                                <div>
-                                    <div class="service-badge-pill">
-                                        <ion-icon name="rocket-outline"></ion-icon>
-                                        <span>Arquitectura Cloud & Full-Stack</span>
-                                    </div>
-                                    <div class="service-icon-box mb-5 text-azul-500 dark:text-cyan-400">
-                                        <ion-icon name="code-slash-outline" class="text-3xl"></ion-icon>
-                                    </div>
-                                    <h3 class="text-2xl sm:text-3xl font-display font-bold mb-3 text-[var(--text-heading)]">Desarrollo de Sistemas & Software a Medida</h3>
-                                    <p class="text-[var(--text-muted)] text-sm sm:text-base leading-relaxed mb-6">
-                                        Diseñamos y programamos software corporativo, aplicaciones web de alto impacto y plataformas escalables para digitalizar procesos, optimizar inventarios y acelerar ventas.
-                                    </p>
-                                    <ul class="space-y-2.5 text-sm text-[var(--text-muted)] mb-6">
-                                        <li class="flex items-center gap-3">
-                                            <ion-icon name="checkmark-circle" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0"></ion-icon>
-                                            <span>Sistemas de facturación, punto de venta, inventario y ERP personalizado</span>
-                                        </li>
-                                        <li class="flex items-center gap-3">
-                                            <ion-icon name="checkmark-circle" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0"></ion-icon>
-                                            <span>Integración de pasarelas de pago, APIs REST y bases de datos cloud</span>
-                                        </li>
-                                        <li class="flex items-center gap-3">
-                                            <ion-icon name="checkmark-circle" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0"></ion-icon>
-                                            <span>Experiencia de usuario (UX/UI) moderna y 100% responsiva para móviles</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <a href="#contacto" data-service="desarrollo" class="btn-primary inline-flex justify-center items-center gap-2 w-full sm:w-auto px-8 py-3.5 service-cta-btn">
-                                        <span>Cotizar Desarrollo</span>
-                                        <ion-icon name="arrow-forward-outline"></ion-icon>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
+                        <h3 class="font-display font-bold text-lg text-[var(--text-heading)] mb-2">Cotización Clara</h3>
+                        <p class="text-sm text-[var(--text-muted)] leading-relaxed">Te presentamos presupuesto, alcance y tiempos estimados sin costos ocultos antes de iniciar.</p>
                     </div>
 
-                    <!-- Row 3: Soporte Técnico y Redes -->
-                    <div id="servicio-soporte" data-service-idx="2" class="service-showcase-row grid lg:grid-cols-12 gap-8 items-center">
-                        <div class="lg:col-span-7">
-                            <div class="card-service-hero">
-                                <div>
-                                    <div class="service-badge-pill">
-                                        <ion-icon name="radio-outline"></ion-icon>
-                                        <span>Infraestructura & Soporte 24/7</span>
-                                    </div>
-                                    <div class="service-icon-box mb-5 text-azul-500 dark:text-cyan-400">
-                                        <ion-icon name="headset-outline" class="text-3xl"></ion-icon>
-                                    </div>
-                                    <h3 class="text-2xl sm:text-3xl font-display font-bold mb-3 text-[var(--text-heading)]">Soporte Técnico & Redes Corporativas</h3>
-                                    <p class="text-[var(--text-muted)] text-sm sm:text-base leading-relaxed mb-6">
-                                        Asistencia técnica continua presencial y remota, diseño y certificación de infraestructura de redes cableadas/inalámbricas y planes de ciberseguridad para garantizar la continuidad operativa.
-                                    </p>
-                                    <ul class="space-y-2.5 text-sm text-[var(--text-muted)] mb-6">
-                                        <li class="flex items-center gap-3">
-                                            <ion-icon name="checkmark-circle" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0"></ion-icon>
-                                            <span>Mesa de ayuda ágil y soporte remoto inmediato ante contingencias</span>
-                                        </li>
-                                        <li class="flex items-center gap-3">
-                                            <ion-icon name="checkmark-circle" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0"></ion-icon>
-                                            <span>Instalación de cableado estructurado, fibra óptica, routers y Wi-Fi 6</span>
-                                        </li>
-                                        <li class="flex items-center gap-3">
-                                            <ion-icon name="checkmark-circle" class="text-azul-500 dark:text-cyan-400 text-lg shrink-0"></ion-icon>
-                                            <span>Copias de seguridad automatizadas y protección avanzada contra malware</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <a href="#contacto" data-service="soporte" class="btn-primary inline-flex justify-center items-center gap-2 w-full sm:w-auto px-8 py-3.5 service-cta-btn">
-                                        <span>Solicitar Asistencia</span>
-                                        <ion-icon name="chevron-forward-outline"></ion-icon>
-                                    </a>
-                                </div>
-                            </div>
+                    <div class="process-step-card reveal delay-200">
+                        <span class="process-step-num" aria-hidden="true">03</span>
+                        <div class="w-12 h-12 rounded-xl bg-azul-500/10 text-azul-500 dark:text-cyan-400 flex items-center justify-center mb-4">
+                            <ion-icon name="settings-outline" class="text-2xl"></ion-icon>
                         </div>
-
-                        <!-- Telemetry Showcase 3: NOC & Network Health -->
-                        <div class="lg:col-span-5">
-                            <div class="showcase-telemetry-box font-mono text-xs">
-                                <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 mb-4">
-                                    <div class="flex items-center gap-2">
-                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                        <span class="font-bold tracking-wider uppercase text-[var(--text-heading)]">Centro de Operaciones de Red (NOC)</span>
-                                    </div>
-                                    <span class="text-emerald-500 font-bold">99.99% Uptime</span>
-                                </div>
-
-                                <div class="grid grid-cols-2 gap-3 mb-4">
-                                    <div class="telemetry-tile">
-                                        <div class="text-[var(--text-dim)] mb-1">Ping Servidores</div>
-                                        <div class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400">4 ms</div>
-                                    </div>
-                                    <div class="telemetry-tile">
-                                        <div class="text-[var(--text-dim)] mb-1">Firewall &amp; IDS</div>
-                                        <div class="text-sm sm:text-base font-bold text-azul-500 dark:text-sky-400">0 Amenazas</div>
-                                    </div>
-                                    <div class="telemetry-tile">
-                                        <div class="text-[var(--text-dim)] mb-1">Túnel VPN</div>
-                                        <div class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400">AES-256 Activo</div>
-                                    </div>
-                                    <div class="telemetry-tile">
-                                        <div class="text-[var(--text-dim)] mb-1">Backup Cloud</div>
-                                        <div class="text-sm sm:text-base font-bold text-azul-500 dark:text-sky-400">Sincronizado</div>
-                                    </div>
-                                </div>
-
-                                <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-between">
-                                    <div class="flex items-center gap-2 text-sky-400 font-bold">
-                                        <ion-icon name="shield-checkmark" class="text-lg"></ion-icon>
-                                        <span>Infraestructura Segura & Monitorizada</span>
-                                    </div>
-                                    <span class="text-emerald-500">24/7 SLA</span>
-                                </div>
-                            </div>
-                        </div>
-
+                        <h3 class="font-display font-bold text-lg text-[var(--text-heading)] mb-2">Ejecución Técnica</h3>
+                        <p class="text-sm text-[var(--text-muted)] leading-relaxed">Reparamos con herramientas certificadas o desarrollamos tu sistema con estándares modernos de calidad.</p>
                     </div>
 
+                    <div class="process-step-card reveal delay-300">
+                        <span class="process-step-num" aria-hidden="true">04</span>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                            <ion-icon name="shield-checkmark-outline" class="text-2xl"></ion-icon>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-[var(--text-heading)] mb-2">Entrega y Garantía</h3>
+                        <p class="text-sm text-[var(--text-muted)] leading-relaxed">Validamos el funcionamiento contigo y te brindamos respaldo técnico y garantía post-entrega.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -700,16 +823,19 @@
                                     <p class="text-xs text-[var(--text-muted)] mt-0.5">Infraestructura y Soporte TI Continuo</p>
                                 </div>
                             </div>
-                            <div class="reveal client-card delay-100">
-                                <div class="client-logo-wrap">
-                                    <img src="assets/img/clientes/inversiones_rivera_carvajal.png" alt="Inversiones Rivera Carvajal" loading="lazy" class="max-h-full max-w-full object-contain">
+                            <a href="https://www.facebook.com/p/Inversiones-Rivera-carvajal-61589205161939/" target="_blank" rel="noopener noreferrer" class="reveal client-card delay-100 group">
+                                <div class="client-logo-wrap !p-0 !bg-black overflow-hidden">
+                                    <img src="assets/img/clientes/inversiones_rivera_carvajal.jpg" alt="Inversiones Rivera Carvajal" loading="lazy" class="w-full h-full object-cover">
                                 </div>
-                                <div>
-                                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-azul-500 dark:text-cyan-400 mb-1">Sector Empresarial</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-azul-500 dark:text-cyan-400 mb-1">Bienes Raíces</span>
+                                        <ion-icon name="open-outline" class="text-sm text-[var(--text-dim)] group-hover:text-azul-500 dark:group-hover:text-cyan-400 transition-colors shrink-0"></ion-icon>
+                                    </div>
                                     <h4 class="font-display font-bold text-base text-[var(--text-heading)]">Inversiones Rivera Carvajal</h4>
-                                    <p class="text-xs text-[var(--text-muted)] mt-0.5">Mantenimiento Preventivo y Redes</p>
+                                    <p class="text-xs text-[var(--text-muted)] mt-0.5">Lotificaciones y Proyectos Residenciales · Catacamas, Olancho</p>
                                 </div>
-                            </div>
+                            </a>
                         </div>
                     </div>
 
@@ -942,6 +1068,72 @@
             </div>
         </section>
 
+        <!-- FAQ Section (With FAQPage SEO Schema) -->
+        <section id="faq" class="py-20 sm:py-28 bg-[var(--bg-card)] border-t border-[var(--border-subtle)]">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="text-azul-500 dark:text-cyan-400 font-semibold uppercase tracking-widest text-xs sm:text-sm">Dudas Frecuentes</span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold mt-2 mb-3 text-[var(--text-heading)]">Preguntas Frecuentes</h2>
+                    <div class="flex justify-center mb-3">
+                        <div class="section-divider"></div>
+                    </div>
+                    <p class="text-[var(--text-muted)] text-sm sm:text-base">Respuestas rápidas sobre nuestros tiempos, garantías, cobertura y servicios TI.</p>
+                </div>
+
+                <div class="space-y-4 reveal">
+                    <details class="faq-item" open>
+                        <summary class="faq-summary">
+                            <span>¿Cómo funciona el diagnóstico y la cotización de reparación?</span>
+                            <span class="faq-chevron" aria-hidden="true"><ion-icon name="chevron-down-outline"></ion-icon></span>
+                        </summary>
+                        <div class="faq-answer">
+                            Evaluamos tu equipo (laptop, PC o servidor) con pruebas técnicas detalladas y te entregamos una cotización clara y transparente antes de realizar cualquier reparación o reemplazo de piezas.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-summary">
+                            <span>¿Las reparaciones y desarrollos cuentan con garantía?</span>
+                            <span class="faq-chevron" aria-hidden="true"><ion-icon name="chevron-down-outline"></ion-icon></span>
+                        </summary>
+                        <div class="faq-answer">
+                            Sí. Todos nuestros trabajos de hardware, mantenimiento preventivo, redes y sistemas de software a medida incluyen garantía técnica y acompañamiento post-entrega.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-summary">
+                            <span>¿Atienden empresas y clientes fuera de Catacamas?</span>
+                            <span class="faq-chevron" aria-hidden="true"><ion-icon name="chevron-down-outline"></ion-icon></span>
+                        </summary>
+                        <div class="faq-answer">
+                            Atendemos presencialmente en Catacamas y todo Olancho, y brindamos soporte técnico remoto y desarrollo de software a empresas en cualquier parte de Honduras.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-summary">
+                            <span>¿Qué tipo de sistemas a medida desarrollan?</span>
+                            <span class="faq-chevron" aria-hidden="true"><ion-icon name="chevron-down-outline"></ion-icon></span>
+                        </summary>
+                        <div class="faq-answer">
+                            Desarrollamos sistemas de facturación, punto de venta (POS), control de inventarios, ERP empresarial, aplicaciones web modernas e integraciones con bases de datos en la nube y APIs.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary class="faq-summary">
+                            <span>¿Cuánto tiempo tarda una reparación o mantenimiento?</span>
+                            <span class="faq-chevron" aria-hidden="true"><ion-icon name="chevron-down-outline"></ion-icon></span>
+                        </summary>
+                        <div class="faq-answer">
+                            Los mantenimientos preventivos, optimizaciones y fallas comunes suelen entregarse el mismo día o en 24 a 48 horas. Para reparaciones electrónicas avanzadas te confirmamos el plazo exacto tras el diagnóstico.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
         <!-- Contact Section -->
         <section id="contacto" class="py-24 sm:py-32 bg-[var(--bg-body)]">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1079,8 +1271,8 @@
                     <div class="grid lg:grid-cols-12 gap-8 items-center reveal">
                         
                         <!-- Map Frame -->
-                        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-[var(--border-subtle)] shadow-xl h-[340px] sm:h-[400px]">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1621.5156631442703!2d-85.87524279375384!3d14.845677501198649!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6c73a0e7bc8e93%3A0x9a5fbc44725d60f8!2sTechno%20World!5e0!3m2!1ses-419!2shn!4v1781903959198!5m2!1ses-419!2shn" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de ubicación TECHNO WORLD"></iframe>
+                        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-[var(--border-subtle)] shadow-xl h-[340px] sm:h-[400px] bg-white isolate">
+                            <iframe src="https://maps.google.com/maps?q=14.8456775,-85.8752428%20(Techno%20World)&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=B&amp;output=embed" class="block w-full h-full" style="border:0; color-scheme: light;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de ubicación TECHNO WORLD en Catacamas, Olancho"></iframe>
                         </div>
 
                         <!-- Office Details -->
@@ -1156,9 +1348,11 @@
                     <ul class="space-y-2.5 text-xs sm:text-sm">
                         <li><a href="#inicio" class="hover:text-white transition-colors">Inicio</a></li>
                         <li><a href="#servicios" class="hover:text-white transition-colors">Servicios</a></li>
+                        <li><a href="#proyectos" class="hover:text-white transition-colors">Proyectos</a></li>
                         <li><a href="#clientes" class="hover:text-white transition-colors">Clientes y Socios</a></li>
                         <li><a href="#testimonios" class="hover:text-white transition-colors">Testimonios</a></li>
                         <li><a href="#empresa" class="hover:text-white transition-colors">ADN de la Empresa</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">Preguntas Frecuentes</a></li>
                     </ul>
                 </div>
 
@@ -1232,35 +1426,39 @@
         document.addEventListener("DOMContentLoaded", () => {
             const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-            // Theme toggle with localStorage persistence
+            // System-first theme sync (follows OS light/dark mode automatically + live updates)
             const html = document.documentElement;
             const toggle = document.getElementById("themeToggle");
             const mobileToggle = document.getElementById("mobileThemeToggle");
             const icon = toggle.querySelector("ion-icon");
             const mobileIcon = mobileToggle.querySelector("ion-icon");
             const mobileLabel = mobileToggle.querySelector("span");
+            const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+            // Clear legacy forced theme so the site always respects the system preference
+            try { localStorage.removeItem("theme"); } catch (e) {}
 
             function applyTheme(isDark) {
+                html.classList.toggle("dark", isDark);
                 icon.name = isDark ? "sunny-outline" : "moon-outline";
                 mobileIcon.name = isDark ? "sunny-outline" : "moon-outline";
                 mobileLabel.textContent = isDark ? "Modo Claro" : "Modo Oscuro";
             }
 
-            const savedTheme = localStorage.getItem("theme") ||
-                (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+            // Initialize from system preference
+            applyTheme(systemThemeQuery.matches);
 
-            if (savedTheme === "dark") {
-                html.classList.add("dark");
-                applyTheme(true);
-            } else {
-                html.classList.remove("dark");
-                applyTheme(false);
+            // React in real time when the OS / browser theme changes
+            const onSystemThemeChange = (e) => applyTheme(e.matches);
+            if (typeof systemThemeQuery.addEventListener === "function") {
+                systemThemeQuery.addEventListener("change", onSystemThemeChange);
+            } else if (typeof systemThemeQuery.addListener === "function") {
+                systemThemeQuery.addListener(onSystemThemeChange);
             }
 
+            // Keep manual toggle available for quick preview during the session
             function handleThemeSwitch() {
-                const isDark = html.classList.toggle("dark");
-                applyTheme(isDark);
-                localStorage.setItem("theme", isDark ? "dark" : "light");
+                applyTheme(!html.classList.contains("dark"));
             }
 
             toggle.addEventListener("click", handleThemeSwitch);
@@ -1394,7 +1592,7 @@
             // Desktop & Mobile Bottom Bar Scroll Spy
             const navLinks = document.querySelectorAll(".nav-link[data-section]");
             const mobileNavItems = document.querySelectorAll(".mobile-nav-item[data-mobile-section]");
-            const watchedSections = ["inicio", "servicios", "clientes", "testimonios", "empresa", "contacto", "ubicacion"]
+            const watchedSections = ["inicio", "servicios", "proyectos", "clientes", "testimonios", "empresa", "contacto", "ubicacion"]
                 .map(id => document.getElementById(id))
                 .filter(Boolean);
 
@@ -1609,319 +1807,5 @@
         })();
     </script>
 
-    <!-- Services Dynamic Immersive Canvas & Scroll Presentation Engine -->
-    <script>
-        (function() {
-            const canvas = document.getElementById("servicesCanvas");
-            const servicesSection = document.getElementById("servicios");
-            const stepIndicators = document.querySelectorAll("#serviceStepTracker .step-indicator");
-            const showcaseRows = document.querySelectorAll("#servicesVerticalStream .service-showcase-row");
-
-            if (!servicesSection) return;
-
-            let currentMode = 0;
-            let targetMode = 0;
-            let modeTransition = 1;
-
-            function activateServiceRow(idx) {
-                if (targetMode !== idx) {
-                    targetMode = idx;
-                    modeTransition = 0;
-                }
-                stepIndicators.forEach((btn, i) => btn.classList.toggle("active", i === idx));
-                showcaseRows.forEach((row, i) => row.classList.toggle("showcase-in-view", i === idx));
-            }
-
-            const streamObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const idx = parseInt(entry.target.getAttribute("data-service-idx"), 10);
-                        activateServiceRow(idx);
-                    }
-                });
-            }, { rootMargin: "-30% 0px -55% 0px", threshold: 0 });
-
-            showcaseRows.forEach(row => streamObserver.observe(row));
-
-            stepIndicators.forEach((btn, idx) => {
-                btn.addEventListener("click", (e) => {
-                    e.preventDefault();
-                    const targetRow = showcaseRows[idx];
-                    if (targetRow) {
-                        targetRow.scrollIntoView({ behavior: "smooth", block: "start" });
-                        activateServiceRow(idx);
-                    }
-                });
-            });
-
-            if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-            const ctx = canvas.getContext("2d");
-            const codeSnippets = [
-                "{ }", "</>", "const sys = true;", "git commit -m", "010101",
-                "async/await", "npm run dev", "API.fetch()", "=> { return; }",
-                "SELECT *", "status: 200", "[ ...data ]", "export default",
-                "Cloud.deploy()", "0x7F4A"
-            ];
-
-            let circuitPaths = [], circuitPulses = [];
-            let codeParticles = [];
-            let networkNodes = [], networkPackets = [], radarWaves = [];
-            let cachedWidth = 0, cachedHeight = 0;
-            let isSectionVisible = false;
-            let animationFrameId = null;
-
-            function resize() {
-                cachedWidth = servicesSection.clientWidth;
-                cachedHeight = servicesSection.clientHeight;
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                canvas.width = cachedWidth * dpr;
-                canvas.height = cachedHeight * dpr;
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                initModeElements(cachedWidth, cachedHeight);
-            }
-
-            function initModeElements(width, height) {
-                if (width <= 0 || height <= 0) return;
-
-                circuitPaths = [];
-                circuitPulses = [];
-                const gridSpacing = 90;
-                for (let x = 40; x < width; x += gridSpacing) {
-                    for (let y = 40; y < height; y += gridSpacing) {
-                        if (Math.random() > 0.5) {
-                            const pathLength = Math.random() * 120 + 60;
-                            const isHorizontal = Math.random() > 0.5;
-                            circuitPaths.push({
-                                x1: x, y1: y,
-                                x2: isHorizontal ? x + pathLength : x,
-                                y2: isHorizontal ? y : y + pathLength,
-                                hasPad: Math.random() > 0.3
-                            });
-                        }
-                    }
-                }
-                for (let i = 0; i < 14; i++) {
-                    const path = circuitPaths[Math.floor(Math.random() * circuitPaths.length)];
-                    if (path) {
-                        circuitPulses.push({
-                            path,
-                            t: Math.random(),
-                            speed: 0.005 + Math.random() * 0.007
-                        });
-                    }
-                }
-
-                codeParticles = [];
-                for (let i = 0; i < 18; i++) {
-                    codeParticles.push({
-                        text: codeSnippets[Math.floor(Math.random() * codeSnippets.length)],
-                        x: Math.random() * width,
-                        y: Math.random() * height,
-                        vy: -(0.3 + Math.random() * 0.5),
-                        alpha: Math.random() * 0.5 + 0.2
-                    });
-                }
-
-                networkNodes = [];
-                networkPackets = [];
-                radarWaves = [];
-                const nodeCount = Math.min(Math.floor((width * height) / 45000), 14);
-                for (let i = 0; i < nodeCount; i++) {
-                    networkNodes.push({
-                        x: Math.random() * (width - 80) + 40,
-                        y: Math.random() * (height - 80) + 40,
-                        r: Math.random() * 2.5 + 2.5,
-                        pulse: Math.random() * Math.PI * 2
-                    });
-                }
-                for (let i = 0; i < 2; i++) {
-                    radarWaves.push({
-                        x: width * (0.25 + i * 0.5),
-                        y: height * (0.3 + (i % 2) * 0.4),
-                        r: Math.random() * 100,
-                        maxR: 200 + Math.random() * 60,
-                        speed: 0.7 + Math.random() * 0.5
-                    });
-                }
-                for (let i = 0; i < 10; i++) {
-                    const n1 = Math.floor(Math.random() * networkNodes.length);
-                    let n2 = Math.floor(Math.random() * networkNodes.length);
-                    while (n2 === n1 && networkNodes.length > 1) n2 = Math.floor(Math.random() * networkNodes.length);
-                    networkPackets.push({
-                        n1, n2,
-                        t: Math.random(),
-                        speed: 0.005 + Math.random() * 0.007
-                    });
-                }
-            }
-
-            function drawCircuits(width, height, alpha) {
-                if (alpha <= 0) return;
-                ctx.save();
-                ctx.globalAlpha = alpha;
-
-                ctx.strokeStyle = "rgba(74, 144, 226, 0.16)";
-                ctx.lineWidth = 1.25;
-                for (const p of circuitPaths) {
-                    ctx.beginPath();
-                    ctx.moveTo(p.x1, p.y1);
-                    ctx.lineTo(p.x2, p.y2);
-                    ctx.stroke();
-
-                    if (p.hasPad) {
-                        ctx.beginPath();
-                        ctx.arc(p.x1, p.y1, 2.5, 0, Math.PI * 2);
-                        ctx.fillStyle = "rgba(63, 89, 129, 0.35)";
-                        ctx.fill();
-                    }
-                }
-
-                for (const pulse of circuitPulses) {
-                    pulse.t += pulse.speed;
-                    if (pulse.t > 1) {
-                        pulse.t = 0;
-                        pulse.path = circuitPaths[Math.floor(Math.random() * circuitPaths.length)] || pulse.path;
-                    }
-                    const px = pulse.path.x1 + (pulse.path.x2 - pulse.path.x1) * pulse.t;
-                    const py = pulse.path.y1 + (pulse.path.y2 - pulse.path.y1) * pulse.t;
-
-                    ctx.beginPath();
-                    ctx.arc(px, py, 6, 0, Math.PI * 2);
-                    ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
-                    ctx.fill();
-
-                    ctx.beginPath();
-                    ctx.arc(px, py, 2, 0, Math.PI * 2);
-                    ctx.fillStyle = "#ffffff";
-                    ctx.fill();
-                }
-                ctx.restore();
-            }
-
-            function drawCodeMatrix(width, height, alpha) {
-                if (alpha <= 0) return;
-                ctx.save();
-                ctx.globalAlpha = alpha;
-                ctx.font = '600 12px "Inter", monospace';
-
-                for (const p of codeParticles) {
-                    p.y += p.vy;
-                    if (p.y < -20) {
-                        p.y = height + 20;
-                        p.x = Math.random() * width;
-                        p.text = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
-                    }
-                    ctx.fillStyle = `rgba(56, 189, 248, ${p.alpha * 0.7})`;
-                    ctx.fillText(p.text, p.x, p.y);
-                }
-                ctx.restore();
-            }
-
-            function drawNetworkRadar(width, height, alpha) {
-                if (alpha <= 0) return;
-                ctx.save();
-                ctx.globalAlpha = alpha;
-
-                for (const r of radarWaves) {
-                    r.r += r.speed;
-                    if (r.r > r.maxR) r.r = 0;
-                    const ringAlpha = (1 - r.r / r.maxR) * 0.25;
-                    ctx.beginPath();
-                    ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
-                    ctx.strokeStyle = `rgba(56, 189, 248, ${ringAlpha})`;
-                    ctx.lineWidth = 1;
-                    ctx.stroke();
-                }
-
-                for (let i = 0; i < networkNodes.length; i++) {
-                    for (let j = i + 1; j < networkNodes.length; j++) {
-                        const dx = networkNodes[i].x - networkNodes[j].x;
-                        const dy = networkNodes[i].y - networkNodes[j].y;
-                        const dist = Math.sqrt(dx * dx + dy * dy);
-                        if (dist < 200) {
-                            const lineAlpha = (1 - dist / 200) * 0.18;
-                            ctx.beginPath();
-                            ctx.moveTo(networkNodes[i].x, networkNodes[i].y);
-                            ctx.lineTo(networkNodes[j].x, networkNodes[j].y);
-                            ctx.strokeStyle = `rgba(74, 144, 226, ${lineAlpha})`;
-                            ctx.lineWidth = 0.85;
-                            ctx.stroke();
-                        }
-                    }
-                }
-
-                for (const pkt of networkPackets) {
-                    pkt.t += pkt.speed;
-                    if (pkt.t > 1) {
-                        pkt.t = 0;
-                        pkt.n1 = Math.floor(Math.random() * networkNodes.length);
-                        pkt.n2 = Math.floor(Math.random() * networkNodes.length);
-                    }
-                    const n1 = networkNodes[pkt.n1];
-                    const n2 = networkNodes[pkt.n2];
-                    if (n1 && n2) {
-                        const px = n1.x + (n2.x - n1.x) * pkt.t;
-                        const py = n1.y + (n2.y - n1.y) * pkt.t;
-                        ctx.beginPath();
-                        ctx.arc(px, py, 2, 0, Math.PI * 2);
-                        ctx.fillStyle = "#38bdf8";
-                        ctx.fill();
-                    }
-                }
-
-                for (const n of networkNodes) {
-                    n.pulse += 0.03;
-                    const glowVal = Math.sin(n.pulse) * 0.3 + 0.7;
-                    ctx.beginPath();
-                    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(74, 144, 226, ${glowVal})`;
-                    ctx.fill();
-                }
-                ctx.restore();
-            }
-
-            function animate() {
-                if (!isSectionVisible) {
-                    animationFrameId = null;
-                    return;
-                }
-
-                ctx.clearRect(0, 0, cachedWidth, cachedHeight);
-
-                if (currentMode !== targetMode) {
-                    modeTransition += 0.04;
-                    if (modeTransition >= 1) {
-                        currentMode = targetMode;
-                        modeTransition = 1;
-                    }
-                }
-
-                const prevAlpha = currentMode === targetMode ? 0 : (1 - modeTransition);
-                const currAlpha = currentMode === targetMode ? 1 : modeTransition;
-
-                if (targetMode === 0) drawCircuits(cachedWidth, cachedHeight, currAlpha);
-                else if (targetMode === 1) drawCodeMatrix(cachedWidth, cachedHeight, currAlpha);
-                else if (targetMode === 2) drawNetworkRadar(cachedWidth, cachedHeight, currAlpha);
-
-                if (prevAlpha > 0) {
-                    if (currentMode === 0) drawCircuits(cachedWidth, cachedHeight, prevAlpha);
-                    else if (currentMode === 1) drawCodeMatrix(cachedWidth, cachedHeight, prevAlpha);
-                    else if (currentMode === 2) drawNetworkRadar(cachedWidth, cachedHeight, prevAlpha);
-                }
-
-                animationFrameId = requestAnimationFrame(animate);
-            }
-
-            const sectionVisibilityObserver = new IntersectionObserver((entries) => {
-                isSectionVisible = entries[0].isIntersecting;
-                if (isSectionVisible && !animationFrameId) animate();
-            }, { threshold: 0 });
-
-            sectionVisibilityObserver.observe(servicesSection);
-            window.addEventListener("resize", resize);
-            resize();
-        })();
-    </script>
 </body>
 </html>
